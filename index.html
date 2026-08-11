@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFAF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="33 Days">
+<title>33 Days of Becoming Better</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2A3A'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='28' font-weight='700' fill='%23FBFAF6' text-anchor='middle'%3E33%3C/text%3E%3Cpath d='M20 50l8 6 16-14' stroke='%236FAEE0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper-lines"></div>
+
+<div class="lock" id="lock">
+  <div class="inner">
+    <div class="hand" style="font-size:30px">33 Days</div>
+    <p class="tiny" style="margin:6px 0 16px">Enter the code for <b id="lockName">this profile</b>.</p>
+    <input class="mono" id="lockPin" type="password" inputmode="numeric" placeholder="Code" style="text-align:center;font-size:20px;letter-spacing:.3em">
+    <button class="btn accent" id="lockGo">Unlock</button>
+    <button class="btn ghost" id="lockSwitch">Use a different profile</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow">
+      <div class="brandleft">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><text x="32" y="38" font-family="inherit" font-size="26" font-weight="700" fill="var(--paper)" text-anchor="middle">33</text><path d="M20 49l8 6 16-14" stroke="var(--accent)" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="brand">Becoming Better</div>
+          <h1 class="title">33 Days of <em>Becoming Better</em></h1>
+        </div>
+      </div>
+      <div class="daybox">
+        <div class="daynum mono" id="dayNum">–</div>
+        <div class="daydate" id="dayDate">–</div>
+        <div class="hijri" id="hijriDate"></div>
+      </div>
+    </div>
+    <div class="datenav">
+      <button id="prevDay" aria-label="Previous day">‹</button>
+      <div class="today-chip" id="dateChip">Today</div>
+      <button id="nextDay" aria-label="Next day">›</button>
+    </div>
+  </header>
+
+  <!-- TODAY -->
+  <section class="view on" id="v-today">
+    <div id="completeBox"></div>
+    <div class="score">
+      <div class="ring">
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="42" fill="none" stroke="var(--line)" stroke-width="8"></circle>
+          <circle id="ringArc" cx="48" cy="48" r="42" fill="none" stroke="var(--accent)" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"></circle>
+        </svg>
+        <div class="fracbox"><div class="frac" id="fracTxt">0<small>of 27</small></div></div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="pct" id="pctTxt">0<span>%</span></div>
+        <div class="scoremeta" id="scoreMeta">Nothing marked yet</div>
+        <div class="scorebtns">
+          <button class="minibtn" id="btnShare">Share card</button>
+          <button class="minibtn" id="btnRest">Rest day</button>
+          <button class="minibtn" id="btnClearDay">Clear day</button>
+        </div>
+      </div>
+    </div>
+    <div class="daystateline" id="dayStateLine"></div>
+
+    <div class="tasklist" id="taskList"></div>
+
+    <div class="daynote">
+      <label class="lbl" for="dayNoteArea">Note for this day</label>
+      <textarea id="dayNoteArea" rows="2" placeholder="Anything else about today…"></textarea>
+    </div>
+
+    <div class="quote">
+      <div class="q" id="rotNote">"Tomorrow will be better. InshaAllah"</div>
+      <div class="d">Make me better</div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="v-history">
+    <h2 class="sec">The journey so far</h2>
+    <div class="grid" id="histGrid"></div>
+    <div class="legend">
+      <span style="color:var(--done)">■ earned</span>
+      <span style="color:var(--gold)">■ under 70%</span>
+      <span style="color:var(--miss)">■ lost (−1)</span>
+      <span style="color:var(--ice)">■ freeze</span>
+      <span>■ rest</span>
+      <span>Tap any day to fill it in</span>
+    </div>
+    <h2 class="sec">All records</h2>
+    <div class="card" id="allDays"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="view" id="v-stats">
+    <h2 class="sec">Where you stand</h2>
+    <div class="statgrid">
+      <div class="stat"><b id="stDay">1</b><span>Current day</span></div>
+      <div class="stat"><b id="stStreak">0</b><span>Day streak</span></div>
+      <div class="stat"><b id="stAvg">0%</b><span>Average</span></div>
+      <div class="stat"><b id="stFreeze">0</b><span>Freezes saved</span></div>
+    </div>
+    <p class="tiny" id="weekSummary" style="margin:10px 2px"></p>
+    <h2 class="sec">Last 7 days</h2>
+    <div class="card barwrap"><div class="bars" id="bars7"></div></div>
+    <h2 class="sec">Most missed</h2>
+    <div class="card misslist" id="missList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings">
+    <h2 class="sec">Profiles on this device</h2>
+    <div class="card">
+      <div class="pills" id="profilePills"></div>
+      <p class="tiny">The code hides your journal from anyone who picks up this device. It is honest privacy, not bank security.</p>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnNewProfile">Add profile</button>
+        <button class="btn ghost" id="btnRenameProfile">Rename</button>
+      </div>
+      <button class="btn ghost" id="btnSetPin">Set or change code</button>
+      <button class="btn danger" id="btnDelProfile">Delete this profile</button>
+    </div>
+
+    <h2 class="sec">Sync across devices</h2>
+    <div class="card" id="syncCard">
+      <div class="row"><span class="lbl"><span class="syncdot" id="syncDot"></span><span id="syncStatus">Not signed in</span></span><span class="sub" id="syncUser"></span></div>
+      <div id="authBox"></div>
+      <p class="tiny" id="syncHint">Sign in with the same username and code on your phone and laptop — every change backs itself up automatically.</p>
+    </div>
+
+    <h2 class="sec">Reminders</h2>
+    <div class="card" id="remCard">
+      <div class="row"><span class="lbl">Morning adhkar</span><input type="time" id="remMorning" style="width:110px"></div>
+      <div class="row"><span class="lbl">Evening adhkar</span><input type="time" id="remEvening" style="width:110px"></div>
+      <div class="row"><span class="lbl">Day ending &amp; under 70%</span><input type="time" id="remEnding" style="width:110px"></div>
+      <button class="btn ghost" id="btnNotify">Enable notifications on this device</button>
+      <p class="tiny" id="notifyHint">On iPhone: add this app to your Home Screen first (Share → Add to Home Screen), then open it from there and tap the button. Needs iOS 16.4 or newer.</p>
+    </div>
+
+    <h2 class="sec">Challenge</h2>
+    <div class="card">
+      <div class="row"><span class="lbl">Day 1 starts on</span></div>
+      <input type="date" id="startDate">
+      <div class="row" style="margin-top:12px"><span class="lbl">Length</span><span class="sub mono" id="lenTxt">33 days</span></div>
+      <input type="number" id="lenDays" min="1" max="365" value="33">
+      <p class="tiny" style="margin-top:10px">A day counts only when you reach 70%. Under 70% the day holds. A fully empty day costs −1 — unless a rest day or a freeze covers it. You earn one freeze for every 7 earned days (you can hold up to 3).</p>
+      <div class="row" style="margin-top:6px">
+        <span class="lbl">Dark mode</span>
+        <button class="minibtn" id="btnTheme">Toggle</button>
+      </div>
+      <div class="row">
+        <span class="lbl">Paper lines</span>
+        <button class="minibtn" id="btnLines">Toggle</button>
+      </div>
+    </div>
+
+    <h2 class="sec">Your tasks</h2>
+    <div class="card">
+      <p class="tiny" style="margin-top:0">Everything is editable — names, points, targets, prayer slots, even the type of a task. Prayers count 6, adhkar after salah counts 5 — that is how the sheet reaches 27.</p>
+      <div id="taskEditor"></div>
+      <button class="btn ghost" id="btnAddTask">Add a task</button>
+      <button class="btn ghost" id="btnResetTasks">Restore the original list</button>
+    </div>
+
+    <h2 class="sec">Your data</h2>
+    <div class="card">
+      <p class="tiny" style="margin-top:0">With sync on, every change is already backed up. Export is for extra safety or for moving without an account.</p>
+      <button class="btn ghost" id="btnExport">Export backup file</button>
+      <button class="btn ghost" id="btnImport">Import backup file</button>
+      <input type="file" id="fileInput" accept="application/json" style="display:none">
+      <button class="btn danger" id="btnWipe">Erase everything on this device</button>
+    </div>
+    <p class="tiny" style="text-align:center;margin:18px 0 10px">Adhkar from Hisn al-Muslim · Layout and idea credit to karims.diary.</p>
+  </section>
+</div>
+
+<nav class="tabs">
+  <button class="on" data-view="today"><span class="ic">✓</span>Today</button>
+  <button data-view="history"><span class="ic">▦</span>History</button>
+  <button data-view="stats"><span class="ic">◔</span>Stats</button>
+  <button data-view="settings"><span class="ic">⚙</span>Settings</button>
+</nav>
+
+<div class="modal" id="shareModal"><div class="sheet">
+  <h3>Your day, ready to post</h3>
+  <img id="shareImg" alt="Day summary card">
+  <button class="btn accent" id="btnDownload">Save image</button>
+  <button class="btn ghost" id="btnCloseShare">Close</button>
+</div></div>
+
+<div class="modal" id="writeModal"><div class="sheet">
+  <h3 id="writeTitle">Write</h3>
+  <textarea id="writeArea" rows="7" placeholder="Write freely…"></textarea>
+  <button class="btn accent" id="btnSaveWrite">Save</button>
+  <button class="btn ghost" id="btnCancelWrite">Cancel</button>
+</div></div>
+
+<div class="modal" id="dhikrModal"><div class="sheet">
+  <h3 id="dhikrTitle">Adhkar</h3>
+  <p class="intro" id="dhikrIntro"></p>
+  <div id="dhikrList"></div>
+  <button class="btn ghost" id="btnCloseDhikr">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
