@@ -10,7 +10,7 @@ const SB = {
   url: 'https://lfwbzlhhsstgqjsexpif.supabase.co',
   anon: 'sb_publishable_GK_lsyWtDJ3uUt8dNEaxLw_AXcbmyqy' /* public by design; RLS protects the data */
 };
-const VAPID_PUBLIC = ''; /* Web Push public key — set in push milestone */
+const VAPID_PUBLIC = 'BEudZxsNZFEP76sGdYjWTOQoICMDchBh3GMFlqxO7MYu1Jr2K1qftpy_Gh1annY6TERvEs20p_zFPbXMJp4kBbk';
 const EMAIL_DOMAIN = '33.fazol.skin';
 
 /* ---------- storage ---------- */
