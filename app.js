@@ -7,8 +7,8 @@
 
 /* ---------- deployment config (filled in during setup milestones) ---------- */
 const SB = {
-  url: '',              /* e.g. https://xxxx.supabase.co  — set in Supabase milestone */
-  anon: ''              /* public anon key — safe to ship; RLS protects the data */
+  url: 'https://lfwbzlhhsstgqjsexpif.supabase.co',
+  anon: 'sb_publishable_GK_lsyWtDJ3uUt8dNEaxLw_AXcbmyqy' /* public by design; RLS protects the data */
 };
 const VAPID_PUBLIC = ''; /* Web Push public key — set in push milestone */
 const EMAIL_DOMAIN = '33.fazol.skin';
