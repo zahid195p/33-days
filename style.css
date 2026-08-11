@@ -52,7 +52,7 @@ body.nolines .paper-lines{display:none}
 .paper-lines{
   position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);
-  opacity:.5;
+  opacity:.18;
 }
 .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 16px}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}

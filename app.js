@@ -63,7 +63,7 @@ function uid() { return 't' + Math.random().toString(36).slice(2, 8); }
 
 function newProfile(name) { return {
   name: name || 'Me', pin: '', start: today(), len: 33,
-  tasks: defaultTasks(), days: {}, theme: 'light', lines: true,
+  tasks: defaultTasks(), days: {}, theme: 'light', lines: false,
   rem: { morning: '07:00', evening: '18:00', ending: '21:30' },
   acct: null, sess: null, syncQ: { days: {}, state: false }, lastPull: 0, su: 0
 }; }
@@ -317,6 +317,8 @@ async function enableNotifications() {
   }
   S.v = 2; S.opens = (S.opens || 0) + 1;
   Object.values(S.profiles).forEach(fixProfile);
+  /* one-time: paper lines default switched to off (kept as a Settings toggle) */
+  if (!S.nolines1) { Object.values(S.profiles).forEach(p => p.lines = false); S.nolines1 = 1; }
   PID = S.active && S.profiles[S.active] ? S.active : Object.keys(S.profiles)[0];
   S.active = PID;
   viewDate = today();

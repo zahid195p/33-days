@@ -1,5 +1,5 @@
 /* 33 Days — service worker: offline cache + push notifications */
-const CACHE = 'days33-v1';
+const CACHE = 'days33-v2';
 const ASSETS = [
   './',
   './index.html',
